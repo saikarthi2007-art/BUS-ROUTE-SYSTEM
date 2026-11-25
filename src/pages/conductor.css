@@ -1,0 +1,43 @@
+.login {
+    border: 1px solid black;
+    width: 384px;
+    padding: 24px;
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+h1{
+    text-align: center;
+    color: black;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+p{
+    text-align: center;
+    margin-bottom: 30px;
+}
+form{
+    width: 300px;
+    margin: auto;
+}
+label{
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+input{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid gray;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+button {
+    width: 50%;
+    padding: 12px;
+    background-color: orangered;
+    color: white;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+}
