@@ -3,11 +3,11 @@ import "./conductor.css";
 
 function Conductor() {
 
-const [name, setName] = useState("");
-const [id, setId] = useState("");
-const [phone, setPhone] = useState("");
-const [bus, setBus] = useState("");
-const [password, setPassword] = useState("");
+const[name,setName] = useState("");
+const[id,setId] = useState("");
+const[phone,setPhone] = useState("");
+const[bus,setBus] = useState("");
+const[password,setPassword] = useState("");
 
 function handleLogin(e) {
     e.preventDefault();
