@@ -42,8 +42,8 @@ function PassengerRegister() {
                 <p>{errors.password?.message}</p>
 
                 <button type="submit"
-                    className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg">
-                    SUBMIT
+                    className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer transition duration-300">
+                    REGISTER
                 </button>
 
             </form>

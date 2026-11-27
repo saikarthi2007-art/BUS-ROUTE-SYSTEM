@@ -34,7 +34,7 @@ function Register() {
                 <p>{errors.name?.message}</p>
 
                 Phone Number
-                <input type="number" placeholder="Enter your phone number"
+                <input type="tel" placeholder="Enter your phone number"
                     required {...register("number")}
                     className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
                 <p>{errors.number?.message}</p>
@@ -46,8 +46,8 @@ function Register() {
                 <p>{errors.password?.message}</p>
 
                 <button type="submit"
-                    className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg">
-                    SUBMIT
+                    className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer transition duration-300">
+                    REGISTER
                 </button>
 
             </form>

@@ -50,7 +50,7 @@ function Passenger() {
             <p>Password</p>
             <input type="password" placeholder="Enter the password" name="password" required value={data.password} onChange={handleChange}
             className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
-            <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg">SUBMIT</button>
+            <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer transition duration-300">LOGIN</button>
         </form>
         </div>
     );
