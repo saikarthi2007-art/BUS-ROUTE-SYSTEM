@@ -33,18 +33,26 @@ function Passenger() {
     }
     
     return (  
-        <form onSubmit={handleSubmit}>
-            <h1 className="font-bold">PASSENGER LOGIN</h1>
+        <div className="min-h-screen flex items-center justify-center bg-white-300 p-4">
+        <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl w-full max-w-md flex flex-col gap-2 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+            <h1 className="font-bold text-center mb-2.5 text-2xl">
+                    PASSENGER LOGIN
+                </h1>
             <p>Name</p>
-            <input type="text" placeholder="Enter the name" name="name" required value={data.name} onChange={handleChange} />
+            <input type="text" placeholder="Enter the name" name="name" required value={data.name} onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
             <p>Phone Number</p>
-            <input type="tel" placeholder="Enter the number" name="number" required value={data.number} onChange={handleChange} />
+            <input type="tel" placeholder="Enter the number" name="number" required value={data.number} onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
             <p>Email</p>
-            <input type="email" placeholder="Enter the email" name="email" required value={data.email} onChange={handleChange} />
+            <input type="email" placeholder="Enter the email" name="email" required value={data.email} onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
             <p>Password</p>
-            <input type="password" placeholder="Enter the password" name="password" required value={data.password} onChange={handleChange} />
-            <button type="submit">SUBMIT</button>
+            <input type="password" placeholder="Enter the password" name="password" required value={data.password} onChange={handleChange}
+            className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+            <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg">SUBMIT</button>
         </form>
+        </div>
     );
 }
 
