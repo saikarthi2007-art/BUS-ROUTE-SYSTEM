@@ -1,44 +1,101 @@
 import { useState } from "react";
-import "./conductor.css";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Conductor() {
 
-const[name,setName] = useState("");
-const[id,setId] = useState("");
-const[phone,setPhone] = useState("");
-const[bus,setBus] = useState("");
-const[password,setPassword] = useState("");
+    /*const [name, setName] = useState("");
+    const [id, setId] = useState("");
+    const [phone, setPhone] = useState("");
+    const [bus, setBus] = useState("");
+    const [password, setPassword] = useState("");
+    */
 
-function handleLogin(e) {
-    e.preventDefault();
-    console.log("Name:", name);
-    console.log("Conductor ID:", id);
-    console.log("Phone Number:", phone);
-    console.log("Bus Number:", bus);
-}
+    const navigate=useNavigate();
+    const location=useLocation();
+    const[data,setData]=useState({
+        name:"",
+        conductor_id:"",
+        number:"",
+        bus:"",
+        password:""
+    })
 
-return (
-<div className="login"><h1>CONDUCTOR LOGIN</h1><p>Bus Route Tracking System</p>
+    
 
-<form onSubmit={handleLogin}>
-<label>Name</label>
-<input type="text" placeholder="Enter name" value={name} onChange={(e) => setName(e.target.value)} required />
+    const registerdata=location.state
 
-<label>Conductor ID</label>
-<input type="text" placeholder="Enter ID" value={id} onChange={(e) => setId(e.target.value)} required />
+    function handleChange(e){
+        e.preventDefault()
+        setData({
+            ...data,
+            [e.target.name] : e.target.value
+        })
+    }
 
-<label>Phone Number</label>
-<input type="tel" placeholder="Enter phone number" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+    const handleLogin=(event)=>{
+        event.preventDefault();
+        console.log("Register Data",registerdata );
+        console.log("Data:", data);
+        if (registerdata.name===data.name && registerdata.password===data.password){
+            alert("Success")
+            navigate("/dashboard",{state:{name:data.name}})
+        }
+        else{
+            alert("Invalid credentials")
+        }
+    }
 
-<label>Bus Number</label>
-<input type="text" placeholder="Enter bus number" value={bus} onChange={(e) => setBus(e.target.value)} required />
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-white-300 p-4">
 
-<label>Password</label>
-<input type="password" placeholder="Enter password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <form onSubmit={handleLogin} className="bg-white p-8 rounded-xl w-full max-w-md flex flex-col gap-2 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
 
-<button type="submit">Login</button>
-</form>
-</div>
+                <h1 className="font-bold text-center mb-2.5 text-2xl">
+                    CONDUCTOR LOGIN
+                </h1>
+
+                Name
+                <input type="text" placeholder="Enter name"
+                    name="name"
+                    
+                    onChange={handleChange}
+                    className="w-full border border-gray-300 rounded-lg p-2 outline-none"
+                    required />
+
+                Conductor ID
+                <input type="text" placeholder="Enter ID"
+                    name="conductor_id"
+                    onChange={handleChange}
+                    className="w-full border border-gray-300 rounded-lg p-2 outline-none"
+                    required />
+
+                Phone Number
+                <input type="tel" placeholder="Enter phone number"
+                    name="number"
+                    onChange={handleChange}
+                    className="w-full border border-gray-300 rounded-lg p-2 outline-none"
+                    required />
+
+                Bus Number
+                <input type="text" placeholder="Enter bus number"
+                    name="bus"
+                    onChange={handleChange}
+                    className="w-full border border-gray-300 rounded-lg p-2 outline-none"
+                    required />
+
+                Password
+                <input type="password" placeholder="Enter password"
+                    name="password"
+                    onChange={handleChange}
+                    className="w-full border border-gray-300 rounded-lg p-2 outline-none"
+                    required />
+
+                <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg">
+                    LOGIN
+                </button>
+
+            </form>
+        </div>
     );
 }
 

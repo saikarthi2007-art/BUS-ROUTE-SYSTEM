@@ -9,16 +9,16 @@ function Register() {
      resolver :zodResolver(registerschema)
 
      })
-function OnSubmit1(data){
+function OnSubmit(data){
     console.log(data);
     alert("log in successs");
-    naviagte("/dashboard")
+    naviagte("/conductor",{state:data})
 }
 
 
     return ( 
 
-    <form onSubmit={handleSubmit(OnSubmit1)} >
+    <form onSubmit={handleSubmit(OnSubmit)} >
     <input type="text" placeholder="enter you name " required  {...register("name")}/>
      <p>{errors.name?.message}</p>
      <input type="number" placeholder="enter you phone number" required  {...register("number")}/>
@@ -26,7 +26,7 @@ function OnSubmit1(data){
      <input type="password" placeholder="enter you password " required  {...register("password")}/>
      <p>{errors.password?.message}</p>
      
-     <button type="submit">submit ....</button>
+     <button type="submit">SUBMIT</button>
   </form>
      );
 }
