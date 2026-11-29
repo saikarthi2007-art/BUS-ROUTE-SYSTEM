@@ -1,0 +1,24 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Register from "./pages/register";
+import PassengerRegister from "./pages/passengerregister";
+import Conductor from "./pages/conductor/clogin";
+import Passenger from "./pages/passenger/plogin";
+import Pdashboard from "./pages/passenger/pdashboard";
+import Cdashboard from "./pages/conductor/cdashboard";
+
+function App() {
+return (
+<BrowserRouter>
+<Routes>
+<Route path="/clogin" element={<Conductor />} />
+<Route path="/plogin" element={<Passenger/>}/>
+<Route path="/pdashboard" element={<Pdashboard/>}/>
+<Route path="/cdashboard" element={<Cdashboard/>}/>
+<Route path="/cregister" element={<Register/>}/>
+<Route path="/pregister" element={<PassengerRegister/>}/>
+</Routes>
+</BrowserRouter>
+    );
+}
+
+export default App;
