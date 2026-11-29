@@ -16,9 +16,6 @@ function Cdashboard(){
         <button onClick={displaydata}> button </button>
 
         </>
-        
-
-
     );
 }
 export default Cdashboard;
