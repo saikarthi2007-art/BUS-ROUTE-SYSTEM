@@ -53,21 +53,21 @@ function Conductor() {
     </h1>
 
     Name
-    <input type="text" placeholder="Enter name" name="name" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    <input type="text" placeholder="Enter name" name="name" required onChange={handleChange} className=" border border-gray-300 rounded-lg p-2 " />
 
     Conductor ID
-    <input type="text" placeholder="Enter ID" name="conductor_id" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    <input type="text" placeholder="Enter ID" name="conductor_id" required onChange={handleChange} className=" border border-gray-300 rounded-lg p-2 " />
 
     Phone Number
-    <input type="tel" placeholder="Enter phone number" name="number" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-2 outline-none"  />
+    <input type="tel" placeholder="Enter phone number" name="number" required onChange={handleChange} className=" border border-gray-300 rounded-lg p-2 "  />
 
     Bus Number
-    <input type="text" placeholder="Enter bus number" name="bus" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    <input type="text" placeholder="Enter bus number" name="bus" required onChange={handleChange} className=" border border-gray-300 rounded-lg p-2 " />
 
     Password
-    <input type="password" placeholder="Enter password" name="password" required onChange={handleChange} className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    <input type="password" placeholder="Enter password" name="password" required onChange={handleChange} className=" border border-gray-300 rounded-lg p-2 " />
 
-    <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer transition duration-300">
+    <button type="submit" className=" bg-red-500 text-white font-bold p-3 rounded-lg hover:bg-red-700 cursor-pointer ">
     LOGIN
     </button>
 

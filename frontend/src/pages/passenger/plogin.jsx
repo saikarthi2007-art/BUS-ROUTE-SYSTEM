@@ -40,17 +40,21 @@ function Passenger() {
     </h1>
     <p>Name</p>
     <input type="text" placeholder="Enter the name" name="name" required value={data.name} onChange={handleChange}
-    className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    className=" border border-gray-300 rounded-lg p-2 " />
+
     <p>Phone Number</p>
     <input type="tel" placeholder="Enter the number" name="number" required value={data.number} onChange={handleChange}
-    className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    className=" border border-gray-300 rounded-lg p-2 " />
+
     <p>Email</p>
     <input type="email" placeholder="Enter the email" name="email" required value={data.email} onChange={handleChange}
-    className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
+    className=" border border-gray-300 rounded-lg p-2 " />
+
     <p>Password</p>
     <input type="password" placeholder="Enter the password" name="password" required value={data.password} onChange={handleChange}
-    className="w-full border border-gray-300 rounded-lg p-2 outline-none" />
-    <button type="submit" className="w-full bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer transition duration-300">LOGIN</button>
+    className=" border border-gray-300 rounded-lg p-2 " />
+
+    <button type="submit" className=" bg-red-500 text-white font-semibold p-3 rounded-lg hover:bg-red-700 cursor-pointer ">LOGIN</button>
     </form>
     </div>
     );
