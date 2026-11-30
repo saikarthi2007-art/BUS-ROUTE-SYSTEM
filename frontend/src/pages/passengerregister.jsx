@@ -2,19 +2,32 @@ import { useNavigate } from "react-router-dom";
 import { passengerregisterschema } from "../component/FormSchema/registerscheme";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import API from "../component/api";
 
 function PassengerRegister() {
 
-    const naviagte = useNavigate();
+    const navigate = useNavigate();
 
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(passengerregisterschema)
     });
 
-    function OnSubmit(data) {
-        console.log(data);
-        alert("Log in successful");
-        naviagte("/plogin", { state: data });
+    const OnSubmit=async(data)=>{
+        try{
+            console.log(data)
+            const response=await API.post("/api/users/register",data)
+            if (response.data.success===true){
+                alert("register successful")
+                navigate("/plogin")
+            }
+            else{
+                console.log(response.data)
+            }
+        }
+        catch(error){
+            console.log(error.response.data)
+        }
+        
     }
 
     return (
