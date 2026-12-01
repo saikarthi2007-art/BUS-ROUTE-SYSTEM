@@ -1,15 +1,20 @@
 const User=require("../models/user")
+const bcrypt=require("bcrypt")
 
 const registerUser=async(req,res)=>{
     try{
-        const{name,password}=req.body
+        const{name,email,password,number}=req.body
+
+        const hashpassword=await bcrypt.hash(password,10)
 
         const data=new User({
+            email,
+            password:hashpassword,
             name,
-            password
+            number
         })
         
-        await data.save
+        await data.save()
         res.status(200).json({
             success:true,
             message:"Data stored successfully",
@@ -17,11 +22,28 @@ const registerUser=async(req,res)=>{
         }) 
     }
     catch(error){
-        response.status(500).json({
+
+        if(error.name === "ValidationError"){
+            return res.status(400).json({
+                success:false,
+                message:error.message
+            })
+        }
+        if (error.code===11000){
+            return res.status(409).json({
+                success:false,
+                message:"email already exist"
+            })
+        }
+
+        res.status(500).json({
             success:false,
             message:"Registration failed",
             data: error
         })
     }
 }
+
+
+
 module.exports={registerUser}

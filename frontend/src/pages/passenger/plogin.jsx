@@ -5,10 +5,8 @@ function Passenger() {
     const navigate=useNavigate();
     const location=useLocation();
     const[data,setData]=useState({
-        name:"",
         email:"",
-        password:"",
-        number:""
+        password:""
     })
 
     function handleChange(e){
@@ -23,7 +21,7 @@ function Passenger() {
         event.preventDefault()
         console.log("register data",registerdata)
         console.log("data",data)
-        if (registerdata.name===data.name && registerdata.password===data.password){
+        if (registerdata.email===data.email && registerdata.password===data.password){
             alert("Success")
             navigate("/pdashboard",{state:{name:data.name}})
         }
@@ -38,13 +36,6 @@ function Passenger() {
     <h1 className="font-bold text-center mb-2.5 text-2xl">
     PASSENGER LOGIN
     </h1>
-    <p>Name</p>
-    <input type="text" placeholder="Enter the name" name="name" required value={data.name} onChange={handleChange}
-    className=" border border-gray-300 rounded-lg p-2 " />
-
-    <p>Phone Number</p>
-    <input type="tel" placeholder="Enter the number" name="number" required value={data.number} onChange={handleChange}
-    className=" border border-gray-300 rounded-lg p-2 " />
 
     <p>Email</p>
     <input type="email" placeholder="Enter the email" name="email" required value={data.email} onChange={handleChange}

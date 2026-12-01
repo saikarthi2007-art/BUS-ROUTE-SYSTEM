@@ -38,19 +38,27 @@ function PassengerRegister() {
     <h1 className="font-bold text-center mb-2.5 text-2xl">
     PASSENGER REGISTER
     </h1>
-
-    Name
-    <input type="text" placeholder="Enter your name" required {...register("name")} className=" border border-gray-300 rounded-lg p-2 " />
-
+    <p>Name</p>
+    <input type="text" placeholder="Enter the name"  required {...register("name")} 
+    className=" border border-gray-300 rounded-lg p-2 " />
     <p>{errors.name?.message}</p>
 
-    Password
-    <input type="password" placeholder="Enter your password" required {...register("password")} className=" border border-gray-300 rounded-lg p-2 " />
+    <p>Phone Number</p>
+    <input type="tel" placeholder="Enter the number"  required {...register("number")} 
+    className=" border border-gray-300 rounded-lg p-2 " />
+    
+    <p>Email</p>
+    <input type="email" placeholder="Enter the email"  required {...register("email")} 
+    className=" border border-gray-300 rounded-lg p-2 " />
+    <p>{errors.email?.message}</p>
 
+    <p>Password</p>
+    <input type="password" placeholder="Enter the password" required {...register("password")}
+    className=" border border-gray-300 rounded-lg p-2 " />
     <p>{errors.password?.message}</p>
 
     <button type="submit" className=" bg-red-600 text-white font-semibold p-3 rounded-lg hover:bg-red-800 cursor-pointer ">
-    REGISTER
+     REGISTER
     </button>
 
     </form>
