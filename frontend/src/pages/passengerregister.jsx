@@ -14,7 +14,7 @@ function PassengerRegister() {
 
     const OnSubmit=async(data)=>{
         try{
-            console.log(data)
+            console.log(data.number)
             const response=await API.post("/api/users/register",data)
             if (response.data.success===true){
                 alert("register successful")
@@ -46,6 +46,7 @@ function PassengerRegister() {
     <p>Phone Number</p>
     <input type="tel" placeholder="Enter the number"  required {...register("number")} 
     className=" border border-gray-300 rounded-lg p-2 " />
+    <p>{errors.number?.message}</p>
     
     <p>Email</p>
     <input type="email" placeholder="Enter the email"  required {...register("email")} 

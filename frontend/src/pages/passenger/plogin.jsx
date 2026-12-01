@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../../component/api";
 
 function Passenger() {
     const navigate=useNavigate();
-    const location=useLocation();
     const[data,setData]=useState({
         email:"",
         password:""
@@ -17,16 +17,17 @@ function Passenger() {
     }
     const registerdata=location.state
 
-    const handleSubmit=(event)=>{
+    const handleSubmit=async (event)=>{
         event.preventDefault()
-        console.log("register data",registerdata)
-        console.log("data",data)
-        if (registerdata.email===data.email && registerdata.password===data.password){
-            alert("Success")
-            navigate("/pdashboard",{state:{name:data.name}})
+        try{
+            const response=await API.post("/api/users/login",data)
+            if(response.data.success===true){
+                alert("log in success")
+                navigate("/admin/dashboard",{state:response.data.user})
+            }
         }
-        else{
-            alert("Invalid credentials")
+        catch(error){
+            console.log(error.response.data);
         }
     }
     
