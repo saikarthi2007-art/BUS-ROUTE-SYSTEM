@@ -23,7 +23,7 @@ function Passenger() {
             const response=await API.post("/api/users/login",data)
             if(response.data.success===true){
                 alert("log in success")
-                navigate("/admin/dashboard",{state:response.data.user})
+                navigate("/pdashboard",{state:response.data.user})
             }
         }
         catch(error){
