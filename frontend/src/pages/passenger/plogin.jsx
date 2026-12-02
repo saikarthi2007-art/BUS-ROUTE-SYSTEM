@@ -15,13 +15,16 @@ function Passenger() {
           [e.target.name] : e.target.value  
         })
     }
-    const registerdata=location.state
+
 
     const handleSubmit=async (event)=>{
         event.preventDefault()
         try{
             const response=await API.post("/api/users/login",data)
             if(response.data.success===true){
+
+                localStorage.setItem("token", response.data.token)
+                
                 alert("log in success")
                 navigate("/pdashboard",{state:response.data.user})
             }

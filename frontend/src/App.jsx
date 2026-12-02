@@ -7,6 +7,7 @@ import Pdashboard from "./pages/passenger/pdashboard";
 import Cdashboard from "./pages/conductor/cdashboard";
 import A_Dashboard from "./pages/admin/dashboard";
 import Admin from "./pages/admin/admin";
+import UserDetails from "./pages/admin/userdetails";
 
 function App() {
 return (
@@ -20,6 +21,7 @@ return (
 <Route path="/pregister" element={<PassengerRegister/>}/>
 <Route path="/admin" element={<Admin/>}>
     <Route path="dashboard" element={<A_Dashboard/>}/>
+    <Route path="details" element={< UserDetails/>}/>
 </Route>
 </Routes>
 </BrowserRouter>
