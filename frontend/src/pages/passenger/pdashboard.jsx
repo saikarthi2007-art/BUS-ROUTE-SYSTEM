@@ -4,10 +4,16 @@ import { useNavigate } from "react-router-dom";
 
 function Pdashboard(){
    const loaction = useLocation();
+
+    const navigate=useNavigate();
+
    const[userdata,setUserdata] = useState("");
     function displaydata(){
     setUserdata(loaction.state);
     console.log(userdata)
+
+        navigate("/pdetails")
+
     }
 
     return(

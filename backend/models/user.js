@@ -12,7 +12,6 @@ const userSchema = new mongoose.Schema({
         unique: true,
         required: true,
         trim: true
-        
     },
     number: {
         type: String,
@@ -22,6 +21,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         minlength:[8,"enter a valid password"]
+    },
+    role:{
+        type: String,
+        default: "user"
     }
 })
 

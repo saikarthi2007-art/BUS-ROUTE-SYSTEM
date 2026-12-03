@@ -1,10 +1,12 @@
 const express=require("express");
-const { registerUser, loginUser, getUser } = require("../controller/usercontroller");
+const router=express.Router()
+
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
-const router=express.Router()
-router.post("/register",registerUser)
-router.post("/login",loginUser)
+const { getUser, getUserbyId } = require("../controller/usercontroller");
+
+
 router.get("/getusers",authmiddleware,authorizedrole("admin"),getUser)
+router.get("/getuserbyid",authmiddleware,getUserbyId)
 
 module.exports=router;

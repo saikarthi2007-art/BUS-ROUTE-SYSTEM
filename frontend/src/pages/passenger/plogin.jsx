@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../../component/api";
+import {jwtDecode} from "jwt-decode"
 
 function Passenger() {
     const navigate=useNavigate();
@@ -20,16 +21,24 @@ function Passenger() {
     const handleSubmit=async (event)=>{
         event.preventDefault()
         try{
-            const response=await API.post("/api/users/login",data)
-            if(response.data.success===true){
+            const response=await API.post("/api/auth/login",data)
+            if(response.data.success === true){
 
-                localStorage.setItem("token", response.data.token)
-                
-                alert("log in success")
-                navigate("/pdashboard",{state:response.data.user})
-            }
-        }
-        catch(error){
+      const decode=jwtDecode(response.data.token)
+
+      localStorage.setItem("token",response.data.token)
+
+      if (decode.role==="admin"){
+         alert("login success");
+        navigate("/admin/details",{state: response.data.user})
+      }
+      else{
+        alert("login success");
+        navigate("/pdashboard",{state: response.data.user})
+      }
+       
+      }
+    }catch(error){
             console.log(error.response.data);
         }
     }
