@@ -47,7 +47,7 @@ function Passenger() {
     <div className="min-h-screen flex items-center justify-center bg-white-300 p-4">
     <form onSubmit={handleSubmit} className="bg-white p-8 rounded-xl w-full max-w-md flex flex-col gap-2 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
     <h1 className="font-bold text-center mb-2.5 text-2xl">
-    PASSENGER LOGIN
+    PASSENGER-LOGIN
     </h1>
 
     <p>Email</p>
