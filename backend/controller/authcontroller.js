@@ -76,12 +76,7 @@ const loginUser = async(req,res)=>{
             success:true,
             message:"log in successful",
             token: token,
-            user: {
-                id:user._id,
-                name:user.name,
-                email:user.email,
-                number:user.number
-            }
+            user:user
         })
     }
     catch(error){
