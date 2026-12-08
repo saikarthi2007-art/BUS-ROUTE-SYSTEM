@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-
 import { useState } from "react";
 import API from "../../component/api";
 
@@ -25,31 +24,56 @@ function UserDetails() {
         }
         getdata()
       }, []);
+
+      const handledelete = async (userID) => {
+    try {
+      const response = await API.delete(`/api/user/delete/${userID}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        alert("User deleted");
+        getdata();
+      } else {
+        console.log(response.data);
+      }
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  }
     
       return (
-        <div>
-          <h1>Admin Dashboard</h1>
-          <table>
-            <thead>
-                <tr>
-                    <th>S.no</th>
-                    <th>user id</th>
-                    <th>name</th>
-                    <th>email</th>
-                </tr>
-            </thead>
-            <tbody>
-                {userdata.map((user, index) => (
-                <tr key={user._id}>
-                <td >{index + 1}</td>
-                <td>{user._id}</td>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+        {userdata.length>0 ?(
+          <>
+          <h1>welcome to Admin Dashboard</h1>
+        <table>
+          <thead>
+            <tr>
+            <th>s.user</th>
+            <th>user_id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            </tr>
+          </thead>
+          <tbody>
+            {userdata.map((user,index)=>(
+              <tr key={user._id}>
+              <td>{index+1}</td>
+              <td>{user._id}</td>
+              <td>{user.name}</td>
+              <td>{user.email}</td>
+              <td>{user.age}</td>
+              <td><button onClick={() => handledelete(user._id)}>delete</button></td>
+              </tr>
+              
+            ))}
+          </tbody>
+        </table>
+          </>) : 
+          (<div>h1</div>)}</>
       );
 }
 
