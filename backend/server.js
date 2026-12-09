@@ -11,8 +11,29 @@ const errorhandling=require("./middleware/errorhandling")
 const ratelimit=require("./middleware/ratelimitingmiddleware")
 const app=express()
 
+const alloweOrigins=[
+    "http://localhost:5173/","https://bus-route-system-self.vercel.app"
+]
 
-app.use(cors())
+const corsOptions={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(alloweOrigins.includes(origin)){
+            callback(null,true)
+        }
+        else{
+            callback(new Error("not allowed by cors"))
+        }
+    },
+    methods:["GET","POST","PUT","PATCH","DELETE"],
+    allowedHeader:["content_type","Authorisation"]
+
+}
+
+
+app.use(cors(corsOptions))
 app.use(express.json())
 
 app.use("/api/users",ratelimit,userRoutes)
